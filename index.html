@@ -3,67 +3,330 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panoramic 3D Gaussian Splatting Compression via Spherical RD-Guided SH Reallocation</title>
-  <meta name="description" content="Spherical rendering feedback reallocates spherical harmonic capacity for compact panoramic 3D Gaussian scenes. Explore qualitative comparisons and measured results across 43 scenes.">
-  <meta name="theme-color" content="#f9f8f5">
+  <meta name="description" content="Panoramic 3D Gaussian splatting compression with native ERP rendering, spherical rate-distortion optimization, and experiments on 43 scenes. arXiv:2612.25493v1.">
+  <meta name="theme-color" content="#0b121b">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#overview">Skip to content</a>
-<header class="site-header"><nav class="nav wrap" aria-label="Main navigation">
-  <a class="brand" href="#"><span class="brand-symbol" aria-hidden="true">◉</span> SCP-GS<span class="brand-note"> / Research</span></a>
-  <div class="nav-links"><a href="#overview">Overview</a><a href="#comparisons">Comparisons</a><a href="#method">Method</a><a href="#results">Results</a></div>
-  <a class="nav-code" href="https://github.com/PPMYfly/SCP-GS" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
-</nav></header>
-<main>
-<section class="hero wrap" aria-labelledby="paper-title">
-  <p class="eyebrow"><span class="dot"></span> PANORAMIC 3D GAUSSIAN COMPRESSION</p>
-  <h1 id="paper-title">Panoramic 3D Gaussian Splatting<br class="desktop-break"> Compression via <span>Spherical RD-Guided<br class="desktop-break"> SH Reallocation</span></h1>
-  <p class="hero-summary">Allocate appearance capacity where it matters.<br>Preserve panoramic detail under a fixed bit budget.</p>
-  <!-- Final manuscript placeholder: replace this status with a link after uploading the final PDF. -->
-  <div class="hero-actions"><span class="button" role="status">Paper · Coming soon</span><a class="button" href="https://github.com/PPMYfly/SCP-GS" target="_blank" rel="noopener">Source code <span aria-hidden="true">↗</span></a><a class="text-link" href="#comparisons">Explore comparisons <span aria-hidden="true">↓</span></a></div>
-  <div class="hero-gallery" aria-label="Panoramic reconstructions from the paper">
-    <figure><img src="assets/coast-ours.webp" alt="Compressed panoramic reconstruction of a rocky coastline" width="600" height="300" fetchpriority="high"><figcaption><span>01 / COAST</span><span>Ours · 27.04 dB</span></figcaption></figure>
-    <figure><img src="assets/bedroom-ours.webp" alt="Compressed panoramic reconstruction of a bedroom" width="600" height="300"><figcaption><span>02 / BEDROOM</span><span>Ours · 27.25 dB</span></figcaption></figure>
-    <figure><img src="assets/garden-ours.webp" alt="Compressed panoramic reconstruction of a garden" width="600" height="300"><figcaption><span>03 / GARDEN</span><span>Ours · 25.39 dB</span></figcaption></figure>
+<a class="skip" href="#top">Skip to content</a>
+<header class="site-header">
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a class="brand" href="#top"><span class="brand-symbol" aria-hidden="true"></span>SCP-GS</a>
+    <div class="nav-links"><a href="#comparisons">Comparisons</a><a href="#method">Method</a><a href="#results">Results</a></div>
+    <a class="nav-code" href="https://arxiv.org/html/2612.25493v1">Paper <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main id="top">
+<section class="hero" aria-labelledby="paper-title">
+  <div class="hero-media" aria-hidden="true"><img src="assets/coast-ours.webp" alt="" width="600" height="300" fetchpriority="high"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-copy">
+      <a class="paper-version" href="https://arxiv.org/abs/2612.25493v1">arXiv:2612.25493v1 <span aria-hidden="true">↗</span></a>
+      <h1 id="paper-title">Panoramic 3D Gaussian Splatting Compression <span>via Spherical <span class="title-term">RD-Guided</span> SH Reallocation</span></h1>
+  <ul class="paper-authors" aria-label="Authors">
+    <li>Yunxiang Yang<sup>1,2</sup></li>
+    <li>Linwei Zhu<sup>3,†</sup></li>
+    <li>Wenhui Wu<sup>4</sup></li>
+    <li>Guanghui Yue<sup>5</sup></li>
+    <li>Patrick Le Callet<sup>6</sup></li>
+  </ul>
+  <details class="paper-affiliations">
+    <summary>Author affiliations</summary>
+    <ol>
+      <li>Southern University of Science and Technology</li>
+      <li>Shenzhen University of Advanced Technology</li>
+      <li>Shenzhen Key Laboratory of Computer Vision and Pattern Recognition, Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</li>
+      <li>College of Electronics and Information Engineering, Shenzhen University</li>
+      <li>School of Biomedical Engineering, Shenzhen University Medical School, Shenzhen University</li>
+      <li>Polytech Nantes, Université de Nantes</li>
+    </ol>
+  </details>
+      <p class="paper-meta">† Corresponding author <a href="mailto:lw.zhu@siat.ac.cn">Linwei Zhu</a></p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://arxiv.org/html/2612.25493v1">Read paper <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://arxiv.org/pdf/2612.25493v1">PDF <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/PPMYfly/SCP-GS">Source code <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="hero-caption" href="#comparisons"><span><strong>Coast</strong><small>SCP-GS · WS-PSNR</small></span><span>27.04 dB <span aria-hidden="true">↓</span></span></a>
   </div>
-  <p class="media-note">Native ERP reconstructions from the paper · Image labels report scene WS-PSNR.</p>
 </section>
-<section id="overview" class="overview section wrap">
-  <div class="section-heading"><p class="eyebrow">01 / THE IDEA</p><h2>Better use of every bit.</h2></div>
-  <div class="overview-body"><p class="lead">A 360° image does not sample the sphere uniformly. Its compression objective should account for that.</p><p>We compress panoramic 3D Gaussian scenes using spherical rendering feedback. Instead of relying only on spherical harmonic (SH) coefficient energy, the encoder uses rendering gradients and conditional rate estimates to redistribute SH capacity. Every proposed exchange is checked by re-rendering and actual bitstream size.</p><p>All optimization happens during offline encoding. The resulting self-contained bitstream supports independent decoding and native equirectangular projection (ERP) rendering.</p></div>
-  <div class="stats"><div><strong>43</strong><span>scenes across 4 datasets</span></div><div><strong>7.793<span>%</span></strong><span>lower mean WS-MSE vs. Energy</span></div><div><strong>1.356<span>%</span></strong><span>further reduction vs. Pixel</span></div></div>
-  <p class="small-note">Ablation reductions are evaluated over shared actual-byte intervals. The two percentages use different baselines and are not additive.</p>
+<section id="comparisons" class="comparison-section section" aria-labelledby="comparison-title">
+  <div class="wrap">
+    <div class="section-heading comparison-heading">
+      <div><h2 id="comparison-title">Visual comparison</h2><p>Explore the four scenes from Fig. 3 and compare native ERP reconstructions.</p></div>
+      <button type="button" class="text-link figure-open" data-figure="assets/comparisons.webp" data-caption="Fig. 3. Visual comparison with HAC++, LightGaussian, MesonGS, and PCGS.">Full Fig. 3 <span aria-hidden="true">↗</span></button>
+    </div>
+    <div class="scene-controls">
+      <label class="method-label"><span>Baseline</span><select id="baseline"><option value="pcgs">PCGS</option><option value="hac">HAC++</option><option value="light">LightGaussian</option><option value="meson">MesonGS</option><option value="gt">Ground truth</option></select></label>
+      <p>Drag any divider to compare <span aria-hidden="true">·</span> Scores in WS-PSNR</p>
+    </div>
+    <div class="scene-grid">
+      <article class="viewer" data-scene="coast" aria-labelledby="scene-coast">
+        <h3 class="viewer-title" id="scene-coast">Coast</h3>
+        <div class="viewer-toolbar">
+          <div class="viewer-side"><span class="viewer-method baseline-name">PCGS</span><span class="viewer-score baseline-score">20.63 <small>dB</small></span></div>
+          <div class="viewer-side viewer-ours"><span class="viewer-method">SCP-GS</span><span class="viewer-score">27.04 <small>dB</small></span></div>
+        </div>
+        <div class="compare-frame">
+          <img src="assets/coast-ours.webp" alt="Coast reconstruction using SCP-GS" width="600" height="300" loading="lazy">
+          <img class="before-image" src="assets/coast-pcgs.webp" alt="Coast reconstruction using PCGS" width="600" height="300" loading="lazy">
+          <div class="divider" aria-hidden="true"><span class="drag-handle"><i></i><i></i></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Coast comparison position. Baseline on the left, SCP-GS on the right.">
+        </div>
+        <details class="viewer-details">
+          <summary>Enlarged regions</summary>
+          <div class="details-grid">
+              <section class="detail-region red">
+                <h4><span aria-hidden="true"></span>Red region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Red region from the coast reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Red region from the coast reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+              <section class="detail-region blue">
+                <h4><span aria-hidden="true"></span>Blue region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Blue region from the coast reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Blue region from the coast reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+          </div>
+        </details>
+      </article>
+      <article class="viewer" data-scene="bedroom" aria-labelledby="scene-bedroom">
+        <h3 class="viewer-title" id="scene-bedroom">Bedroom</h3>
+        <div class="viewer-toolbar">
+          <div class="viewer-side"><span class="viewer-method baseline-name">PCGS</span><span class="viewer-score baseline-score">20.45 <small>dB</small></span></div>
+          <div class="viewer-side viewer-ours"><span class="viewer-method">SCP-GS</span><span class="viewer-score">27.25 <small>dB</small></span></div>
+        </div>
+        <div class="compare-frame">
+          <img src="assets/bedroom-ours.webp" alt="Bedroom reconstruction using SCP-GS" width="600" height="300" loading="lazy">
+          <img class="before-image" src="assets/bedroom-pcgs.webp" alt="Bedroom reconstruction using PCGS" width="600" height="300" loading="lazy">
+          <div class="divider" aria-hidden="true"><span class="drag-handle"><i></i><i></i></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Bedroom comparison position. Baseline on the left, SCP-GS on the right.">
+        </div>
+        <details class="viewer-details">
+          <summary>Enlarged regions</summary>
+          <div class="details-grid">
+              <section class="detail-region red">
+                <h4><span aria-hidden="true"></span>Red region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/bedroom-pcgs-detail.webp" alt="Red region from the bedroom reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/bedroom-ours-detail.webp" alt="Red region from the bedroom reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+              <section class="detail-region blue">
+                <h4><span aria-hidden="true"></span>Blue region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/bedroom-pcgs-detail.webp" alt="Blue region from the bedroom reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/bedroom-ours-detail.webp" alt="Blue region from the bedroom reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+          </div>
+        </details>
+      </article>
+      <article class="viewer" data-scene="laboratory" aria-labelledby="scene-laboratory">
+        <h3 class="viewer-title" id="scene-laboratory">Laboratory</h3>
+        <div class="viewer-toolbar">
+          <div class="viewer-side"><span class="viewer-method baseline-name">PCGS</span><span class="viewer-score baseline-score">17.33 <small>dB</small></span></div>
+          <div class="viewer-side viewer-ours"><span class="viewer-method">SCP-GS</span><span class="viewer-score">25.87 <small>dB</small></span></div>
+        </div>
+        <div class="compare-frame">
+          <img src="assets/laboratory-ours.webp" alt="Laboratory reconstruction using SCP-GS" width="600" height="300" loading="lazy">
+          <img class="before-image" src="assets/laboratory-pcgs.webp" alt="Laboratory reconstruction using PCGS" width="600" height="300" loading="lazy">
+          <div class="divider" aria-hidden="true"><span class="drag-handle"><i></i><i></i></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Laboratory comparison position. Baseline on the left, SCP-GS on the right.">
+        </div>
+        <details class="viewer-details">
+          <summary>Enlarged regions</summary>
+          <div class="details-grid">
+              <section class="detail-region red">
+                <h4><span aria-hidden="true"></span>Red region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/laboratory-pcgs-detail.webp" alt="Red region from the laboratory reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/laboratory-ours-detail.webp" alt="Red region from the laboratory reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+              <section class="detail-region blue">
+                <h4><span aria-hidden="true"></span>Blue region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/laboratory-pcgs-detail.webp" alt="Blue region from the laboratory reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/laboratory-ours-detail.webp" alt="Blue region from the laboratory reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+          </div>
+        </details>
+      </article>
+      <article class="viewer" data-scene="garden" aria-labelledby="scene-garden">
+        <h3 class="viewer-title" id="scene-garden">Rooftop</h3>
+        <div class="viewer-toolbar">
+          <div class="viewer-side"><span class="viewer-method baseline-name">PCGS</span><span class="viewer-score baseline-score">14.55 <small>dB</small></span></div>
+          <div class="viewer-side viewer-ours"><span class="viewer-method">SCP-GS</span><span class="viewer-score">25.39 <small>dB</small></span></div>
+        </div>
+        <div class="compare-frame">
+          <img src="assets/garden-ours.webp" alt="Rooftop reconstruction using SCP-GS" width="600" height="300" loading="lazy">
+          <img class="before-image" src="assets/garden-pcgs.webp" alt="Rooftop reconstruction using PCGS" width="600" height="300" loading="lazy">
+          <div class="divider" aria-hidden="true"><span class="drag-handle"><i></i><i></i></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Rooftop comparison position. Baseline on the left, SCP-GS on the right.">
+        </div>
+        <details class="viewer-details">
+          <summary>Enlarged regions</summary>
+          <div class="details-grid">
+              <section class="detail-region red">
+                <h4><span aria-hidden="true"></span>Red region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/garden-pcgs-detail.webp" alt="Red region from the rooftop reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/garden-ours-detail.webp" alt="Red region from the rooftop reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+              <section class="detail-region blue">
+                <h4><span aria-hidden="true"></span>Blue region</h4>
+                <div class="detail-pair">
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/garden-pcgs-detail.webp" alt="Blue region from the rooftop reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/garden-ours-detail.webp" alt="Blue region from the rooftop reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                </div>
+              </section>
+          </div>
+        </details>
+      </article>
+    </div>
+  </div>
 </section>
-<section id="comparisons" class="comparison-section section">
-  <div class="wrap"><div class="section-heading"><p class="eyebrow">02 / SEE THE DIFFERENCE</p><h2>Less storage. More of the scene.</h2><p>Explore the visual comparisons reported in the paper.</p></div>
-  <div class="comparison-toolbar"><div class="scene-tabs" role="tablist" aria-label="Scene"><button role="tab" id="tab-coast" aria-controls="scene-panel" aria-selected="true" data-scene="coast">Coast</button><button role="tab" id="tab-bedroom" aria-controls="scene-panel" aria-selected="false" tabindex="-1" data-scene="bedroom">Bedroom</button><button role="tab" id="tab-laboratory" aria-controls="scene-panel" aria-selected="false" tabindex="-1" data-scene="laboratory">Laboratory</button><button role="tab" id="tab-garden" aria-controls="scene-panel" aria-selected="false" tabindex="-1" data-scene="garden">Garden</button></div><label class="method-label">Compare with <select id="baseline"><option value="pcgs">PCGS</option><option value="hac">HAC++</option><option value="light">LightGaussian</option><option value="meson">MesonGS</option><option value="gt">Ground truth</option></select></label></div>
-  <div id="scene-panel" role="tabpanel" aria-labelledby="tab-coast">
-  <div class="compare-frame" id="compare-frame"><img id="compare-after" src="assets/coast-ours.webp" alt="Coast reconstruction using our method" width="600" height="300"><img class="before-image" id="compare-before" src="assets/coast-pcgs.webp" alt="Coast reconstruction using PCGS" width="600" height="300"><div class="compare-badge left" id="baseline-badge">PCGS</div><div class="compare-badge right">Ours</div><div class="divider" aria-hidden="true"><span>↔</span></div><input type="range" id="comparison-range" min="0" max="100" value="50" aria-label="Comparison position: baseline on the left, our method on the right"></div>
-  <div class="comparison-caption"><span id="scene-caption">Coast · PCGS 20.63 dB / Ours 27.04 dB</span><span>Drag to compare <span aria-hidden="true">↔</span></span></div>
-  <div class="details-grid"><figure><figcaption><span id="detail-label">PCGS</span><span>Enlarged regions</span></figcaption><img id="detail-before" src="assets/coast-pcgs-detail.webp" alt="Coast detail crops from PCGS" width="600" height="198" loading="lazy"></figure><figure><figcaption><span>Ours</span><span>Enlarged regions</span></figcaption><img id="detail-after" src="assets/coast-ours-detail.webp" alt="Coast detail crops from our method" width="600" height="198" loading="lazy"></figure></div>
-  </div><p class="small-note">Images and enlarged regions are extracted from the manuscript figure, with its original annotations. These are static render comparisons.</p>
-  <button class="text-link figure-open" data-figure="assets/comparisons.webp" data-caption="Full qualitative comparison: ground truth, HAC++, LightGaussian, MesonGS, PCGS, and ours.">View the full comparison figure <span aria-hidden="true">↗</span></button>
+<section id="overview" class="overview section wrap" aria-labelledby="abstract-title">
+  <div class="section-heading"><h2 id="abstract-title">Abstract</h2></div>
+  <div class="overview-body">
+    <p>Panoramic 3D Gaussian Splatting (3DGS) enables 360° view synthesis, but storing and transmitting the models is costly. Spherical harmonic (SH) coefficient energy alone misses how individual Gaussians affect the rendered panorama. Equirectangular projection (ERP) also oversamples regions near the poles, so treating pixels equally misrepresents distortion on the sphere.</p>
+    <p>The paper presents SCP-GS as the first dedicated compression framework for panoramic 3DGS with native ERP rendering. During offline encoding, it uses a spherical rate-distortion objective to guide reversible SH-band swaps. The objective weights reconstruction error by the spherical area represented by each ERP pixel.</p>
+    <p>Across 43 panoramic scenes, SCP-GS improves the rate-distortion trade-off over the evaluated compression methods. The full method reduces BD-BR by 11.02% on WS-PSNR relative to energy-based SH allocation.</p>
+  </div>
+  <div class="stats">
+    <div><strong>43</strong><span>panoramic scenes across four datasets</span></div>
+    <div><strong>11.02<span>%</span></strong><span>BD-BR savings on WS-PSNR vs. energy-based allocation</span></div>
+    <div><strong>100.5</strong><span>FPS for native ERP rendering</span></div>
   </div>
 </section>
 <section id="method" class="section wrap method-section">
-  <div class="section-heading"><p class="eyebrow">03 / HOW IT WORKS</p><h2>Let rendering guide compression.</h2><p>A closed loop connects appearance capacity to its value on the sphere.</p></div>
-  <figure class="paper-figure"><button class="figure-open" data-figure="assets/pipeline.webp" data-caption="Overview of the panoramic Gaussian compression pipeline." aria-label="Enlarge method overview"><img src="assets/pipeline.webp" alt="Pipeline: ERP inputs, scene reconstruction, geometry and appearance encoding, self-contained bitstream, independent decoding and panoramic rendering" loading="lazy"></button><figcaption>Scene reconstruction → compression with spherical feedback → independent decoding → ERP rendering.</figcaption></figure>
-  <div class="method-steps"><article><span class="step-number">01</span><h3>Initialize capacity</h3><p>Start with energy-based SH degree allocation and use complete encoding to establish the actual bit budget.</p></article><article><span class="step-number">02</span><h3>Score reversible exchanges</h3><p>Spherical-area-weighted gradients and conditional rate estimates identify promising donor–receiver band swaps.</p></article><article><span class="step-number">03</span><h3>Validate actual bytes</h3><p>Accept only when distortion decreases, the encoded size stays within budget, and independent decoding succeeds.</p></article></div>
-  <details class="method-details"><summary>Inside the spherical feedback loop <span aria-hidden="true">+</span></summary><p>ERP rows represent unequal surface areas on the sphere. Weighting each row by cos(latitude) aligns rendering distortion with spherical area. Candidate scores are recomputed after accepted updates; rejected proposals are rolled back.</p><figure class="paper-figure"><button class="figure-open" data-figure="assets/feedback.webp" data-caption="Spherical rendering feedback and reversible SH capacity reallocation." aria-label="Enlarge feedback loop"><img src="assets/feedback.webp" alt="Detailed SH feedback loop with gradient and rate scoring, donor-receiver pairing, re-rendering, encoding validation and rollback" loading="lazy"></button></figure></details>
+  <div class="section-heading">
+    <h2>Panoramic 3DGS compression</h2>
+    <p>ERP panoramas are used to reconstruct a 3D Gaussian scene before compression. The encoder quantizes geometry, orders it by Morton code, and codes it with G-PCC. Adaptive SH degrees control the appearance capacity of each Gaussian.</p>
+  </div>
+  <figure class="paper-figure">
+    <button class="figure-open" data-figure="assets/pipeline.webp" data-caption="Fig. 1. Overview of the compression framework." aria-label="Enlarge Fig. 1">
+      <img src="assets/pipeline.webp" alt="Panoramic image acquisition and scene reconstruction feed RD-guided SH allocation. The decoder reconstructs 3D Gaussians from the bitstream for native panoramic rendering." width="1388" height="789" loading="lazy">
+    </button>
+    <figcaption>Fig. 1. Overview of the compression framework.</figcaption>
+  </figure>
+  <div class="method-steps">
+    <article><h3>Initialize the bit budget</h3><p>Assign each Gaussian an SH degree using discarded band energy and estimated coding cost. Encode the initial assignment to establish the bitrate budget.</p></article>
+    <article><h3>Score and pair band swaps</h3><p>Weight squared ERP reconstruction errors by the cosine of each row’s latitude. Use the resulting rendering gradients and conditional entropy estimates to score same-band donor–receiver swaps.</p></article>
+    <article><h3>Validate in a closed loop</h3><p>Re-render and encode each proposed update. Accept it when the actual rate-distortion objective decreases, and roll back rejected proposals. Optimization runs for at most two offline iterations with no rendering overhead at runtime.</p></article>
+  </div>
+  <details class="method-details">
+    <summary>SH reallocation algorithm <span aria-hidden="true">+</span></summary>
+    <p>The objective minimizes spherical rendering distortion subject to a bitrate budget. Gradients are computed with respect to both active and inactive SH bands. A first-order distortion estimate and the estimated rate change predict the cost of adding or removing a band.</p>
+    <p>For band <i>b</i>, a receiver advances from degree <i>b</i> − 1 to <i>b</i>, and a donor moves in the opposite direction. The method ranks both lists, pairs up to <i>K</i> candidates per band, and retains pairs with a negative combined score. Each Gaussian can take part once per iteration. Each pair preserves the degree histogram and the total number of retained SH coefficients.</p>
+    <a class="text-link" href="https://arxiv.org/html/2612.25493v1#S2">Read the formulation and equations in Section II <span aria-hidden="true">↗</span></a>
+  </details>
 </section>
 <section id="results" class="section results-section"><div class="wrap">
-  <div class="section-heading"><p class="eyebrow">04 / EXPERIMENTS</p><h2>Quality, measured against storage.</h2><p>Scene-averaged operating points across 43 panoramic scenes.</p></div>
-  <div class="metric-tabs" role="tablist" aria-label="Quality metric"><button id="metric-ws_psnr_db" role="tab" aria-controls="chart-panel" aria-selected="true" data-metric="ws_psnr_db">WS-PSNR ↑</button><button id="metric-lpips" role="tab" aria-controls="chart-panel" aria-selected="false" tabindex="-1" data-metric="lpips">LPIPS ↓</button><button id="metric-v_psnr_db" role="tab" aria-controls="chart-panel" aria-selected="false" tabindex="-1" data-metric="v_psnr_db">V-PSNR ↑</button><button id="metric-ws_ssim" role="tab" aria-controls="chart-panel" aria-selected="false" tabindex="-1" data-metric="ws_ssim">WS-SSIM ↑</button></div>
-  <div id="chart-panel" role="tabpanel" aria-labelledby="metric-ws_psnr_db"><div class="chart-container"><svg id="rd-chart" viewBox="0 0 960 410" role="img" aria-label="WS-PSNR versus storage, averaged over 43 scenes"></svg></div><div class="chart-legend"><span style="--series:#b94c26">● Ours (Q1–Q4)</span><span style="--series:#648482">◆ PCGS (SS0–SS2)</span><span style="--series:#9a76ac">● HAC++</span><span style="--series:#7c8baf">● LightGaussian</span><span style="--series:#b99d53">● MesonGS</span></div><p id="chart-status" role="status" class="small-note">Loading measured operating points…</p></div>
-  <p class="small-note accounting-note">Storage uses a logarithmic axis. Lines connect measured operating points as visual guides. External methods use representation and file-accounting conventions that are not fully aligned; these results are system-level comparisons.</p>
-  <div class="table-scroll"><table><caption>Reported operating points · equal-weight scene averages</caption><thead><tr><th scope="col">Method</th><th scope="col">Storage (MiB) ↓</th><th scope="col">WS-PSNR (dB) ↑</th><th scope="col">LPIPS ↓</th><th scope="col">WS-SSIM ↑</th></tr></thead><tbody id="results-body"></tbody></table></div><a class="text-link download-link" href="assets/reported_system.csv" download>Download reported system data <span aria-hidden="true">↓</span></a>
-  <div class="experiment-footnote"><div><span>DATASETS</span><p>360Roam (11) · OmniPhotos (11)<br>OmniScenes (9) · EgoNeRF-Ricoh360 (12)</p></div><div><span>EVALUATION</span><p>NVIDIA RTX 3090 · 1920 × 960 ERP<br>Held-out test views · q ∈ {8, 9, 10, 12}</p></div></div>
-  <noscript><p>Interactive results require JavaScript. <a href="assets/fig02_quality_storage.svg">View the original results figure</a> or <a href="assets/reported_system.csv">download the data</a>.</p></noscript>
+  <div class="section-heading">
+    <h2>Experiments</h2>
+    <p>The evaluation covers 43 scenes from 360Roam, OmniPhotos, OmniScenes, and EgoNeRF-Ricoh360. Quality is measured against ground-truth images using WS-PSNR, LPIPS, V-PSNR, and WS-SSIM.</p>
+  </div>
+  <div class="experiment-footnote">
+    <div><span>HARDWARE AND RENDERING</span><p>NVIDIA RTX 3090 · 1920 × 960 ERP</p></div>
+    <div><span>ENCODER SETTINGS</span><p>20-bit geometry quantization · <i>q</i> ∈ {8, 9, 10, 12} · <i>K</i> = 2048 per SH band</p></div>
+  </div>
+  <section class="rd-section" aria-labelledby="rd-title">
+    <h3 id="rd-title">Rate-distortion performance</h3>
+    <div class="rd-layout">
+      <figure class="rd-figure">
+        <button type="button" class="figure-open" data-figure="assets/fig02_quality_storage.svg" data-caption="Fig. 2. Rate-distortion comparison across 43 panoramic scenes." aria-label="Enlarge Fig. 2">
+          <img src="assets/fig02_quality_storage.svg" alt="Four plots of mean storage against WS-PSNR, LPIPS, V-PSNR, and WS-SSIM, comparing SCP-GS with HAC++, LightGaussian, MesonGS, and PCGS." width="315" height="331" loading="lazy">
+        </button>
+        <figcaption><strong>Fig. 2</strong> <span>Rate–distortion comparison across 43 panoramic scenes</span></figcaption>
+      </figure>
+      <div class="rd-summary">
+        <p>At the evaluated operating points, SCP-GS delivers higher reconstruction quality with less storage than HAC++ and LightGaussian. MesonGS and PCGS use less storage at some points, with lower reconstruction quality.</p>
+        <p>Because the storage ranges do not overlap sufficiently, the paper compares these methods at their reported operating points. BD-BR is reported for the ablation in Table II.</p>
+        <a class="text-link" href="https://arxiv.org/html/2612.25493v1#S3.SS0.SSS1">Read Section III-1 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <details class="rd-data">
+      <summary>Fig. 2 operating points</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Rate-distortion operating points">
+      <table>
+        <caption>Fig. 2 operating points · averages across 43 scenes</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Storage (MiB) ↓</th><th scope="col">WS-PSNR (dB) ↑</th><th scope="col">LPIPS ↓</th><th scope="col">V-PSNR (dB) ↑</th><th scope="col">WS-SSIM ↑</th></tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      </div>
+      <p class="small-note" id="rd-data-status" role="status"></p>
+      <a class="text-link" href="assets/reported_system.csv" download>Download CSV <span aria-hidden="true">↓</span></a>
+    </details>
+  </section>
+  <div class="result-subsection" id="complexity">
+    <h3>Computational complexity</h3>
+    <p class="results-copy">SCP-GS renders native ERP panoramas at 100.5 FPS, about 2.41× MesonGS, the fastest baseline. Its encoding time is 194.65 s, including offline rendering and closed-loop validation.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Computational complexity comparison">
+      <table>
+        <caption>Table I. Computational complexity comparison</caption>
+        <thead><tr><th scope="col">Method</th><th scope="col">Enc. time (s) ↓</th><th scope="col">Dec. time (s) ↓</th><th scope="col">Max. GPU (GiB) ↓</th><th scope="col">FPS ↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HAC++</th><td>16.90</td><td>19.57</td><td>16.73</td><td>27.9</td></tr>
+          <tr><th scope="row">LightGaussian</th><td>101.90</td><td>0.74</td><td>12.94</td><td>10.2</td></tr>
+          <tr><th scope="row">MesonGS</th><td>25.48</td><td>0.563</td><td>12.31</td><td>41.7</td></tr>
+          <tr><th scope="row">PCGS</th><td>11.19</td><td>20.74</td><td>20.53</td><td>33.1</td></tr>
+          <tr class="ours"><th scope="row">Ours</th><td>194.65</td><td>18.08</td><td>13.71</td><td>100.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="result-subsection" id="ablation">
+    <h3>Ablation study</h3>
+    <p class="results-copy">All variants start from energy-based SH allocation. RD-guided reallocation (M1) saves 9.16% on WS-PSNR. Adding spherical weighting (M2) increases the total savings to 11.02% against that same baseline.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ablation study">
+      <table>
+        <caption>Table II. Bjøntegaard Delta Bitrate (BD-BR, %)</caption>
+        <thead><tr><th scope="col">Variant</th><th scope="col">WS-PSNR</th><th scope="col">LPIPS</th><th scope="col">V-PSNR</th><th scope="col">WS-SSIM</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Energy-based initialization</th><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
+          <tr><th scope="row">+ RD-guided reallocation (M1)</th><td>−9.16</td><td>−8.63</td><td>−6.68</td><td>−9.10</td></tr>
+          <tr class="ours"><th scope="row">+ Spherical weighting (M1 + M2)</th><td>−11.02</td><td>−9.98</td><td>−7.85</td><td>−10.84</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div></section>
-<section class="section wrap resources" id="resources"><div><p class="eyebrow">05 / RESOURCES</p><h2>Explore the work.</h2><p>Inspect the implementation and explore the reported measurements.<br>The final manuscript will be available here.</p></div><div class="resource-links"><div class="resource-placeholder" role="status"><span><strong>Manuscript</strong><small>Final manuscript coming soon</small></span><span class="resource-status">Pending</span></div><a href="https://github.com/PPMYfly/SCP-GS" target="_blank" rel="noopener"><span><strong>Source code</strong><small>PPMYfly / SCP-GS · GitHub</small></span><span aria-hidden="true">↗</span></a><a href="assets/reported_system.csv" download><span><strong>Experiment data</strong><small>Reported system operating points · CSV</small></span><span aria-hidden="true">↓</span></a></div></section>
+<section class="section wrap resources" id="resources">
+  <div>
+    <h2>Paper and code</h2>
+    <p>arXiv:2612.25493v1 · 23 October 2026</p>
+    <p class="paper-section-links"><a href="https://arxiv.org/html/2612.25493v1#S4">Conclusion</a> · <a href="https://arxiv.org/html/2612.25493v1#bib">References</a></p>
+    <details class="citation">
+      <summary>BibTeX citation</summary>
+      <pre>@misc{yang2026scpgs,
+  title = {Panoramic 3D Gaussian Splatting Compression via Spherical RD-Guided SH Reallocation},
+  author = {Yang, Yunxiang and Zhu, Linwei and Wu, Wenhui and Yue, Guanghui and Le Callet, Patrick},
+  year = {2026},
+  eprint = {2612.25493},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.GR},
+  url = {https://arxiv.org/abs/2612.25493v1}
+}</pre>
+    </details>
+  </div>
+  <div class="resource-links">
+    <a href="https://arxiv.org/html/2612.25493v1"><span><strong>Read the paper</strong><small>arXiv v1 · HTML</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://arxiv.org/pdf/2612.25493v1"><span><strong>View the PDF</strong><small>arXiv v1 · PDF</small></span><span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/PPMYfly/SCP-GS"><span><strong>Source code</strong><small>PPMYfly / SCP-GS · GitHub</small></span><span aria-hidden="true">↗</span></a>
+  </div>
+</section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#">◉ SCP-GS</a><p>Spherical rendering feedback for panoramic Gaussian compression.</p><a href="#">Back to top ↑</a></footer>
-<dialog id="figure-dialog"><div class="dialog-bar"><span id="figure-caption"></span><button id="close-dialog" aria-label="Close enlarged figure">Close ✕</button></div><img id="dialog-image" alt=""></dialog>
+<footer class="wrap footer"><a class="brand" href="#"><span class="brand-symbol" aria-hidden="true"></span>SCP-GS</a><p>Spherical rendering feedback for panoramic Gaussian compression.</p><a href="#">Back to top ↑</a></footer>
+<dialog id="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-bar"><span id="figure-caption"></span><button id="close-dialog" aria-label="Close enlarged figure">Close ✕</button></div><img id="dialog-image" alt=""></dialog>
 </body>
 </html>
