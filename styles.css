@@ -102,11 +102,12 @@ h1 span { color: #b7eddb; }
 .hero-caption:hover { border-color: var(--mint); }
 
 .walkthrough { padding-bottom: 0; }
-.walkthrough-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: min(100%, 1218px, calc(150vh + 18px)); margin-inline: auto; }
+.walkthrough, .comparison-section > .wrap { --max: 1224px; }
+.walkthrough-grid, .scene-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); align-items: start; }
 .walkthrough-grid figcaption { margin-bottom: 8px; font-size: 14px; font-weight: 650; }
 .walkthrough-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 12px; background: var(--dark); }
 @media (max-width: 680px) {
-  .walkthrough-grid { grid-template-columns: minmax(0, 1fr); width: min(100%, 600px, 75vh); }
+  .walkthrough-grid, .scene-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .comparison-section { padding-top: clamp(56px, 8vw, 103px); }
 .comparison-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
@@ -287,7 +288,6 @@ dialog img { width: 100%; }
 .scene-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; color: var(--muted); font-size: 13px; }
 .method-label { display: flex; align-items: center; gap: 9px; font-weight: 550; }
 .method-label select { padding: 6px 8px; border: 1px solid #98ada7; border-radius: 6px; background: var(--surface); color: var(--ink); }
-.scene-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); align-items: start; }
 .scene-grid .viewer { border-color: #d9b65e; }
 .viewer-title { margin: 1px 3px 9px; font-size: clamp(14px, 2vw, 23px); letter-spacing: -.025em; }
 .viewer-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 0 3px 8px; }
@@ -299,6 +299,3 @@ dialog img { width: 100%; }
 .viewer-details { margin: 7px 3px 0; color: var(--dark-muted); font-size: 12px; }
 .viewer-details .details-grid { margin-top: 8px; }
 .viewer-details .detail-region { color: var(--ink); }
-@media (max-width: 620px) {
-  .scene-grid { grid-template-columns: minmax(0, 1fr); }
-}
