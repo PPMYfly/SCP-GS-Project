@@ -63,10 +63,21 @@
         <a class="button primary" href="https://arxiv.org/html/2612.25493v1">Read paper <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://arxiv.org/pdf/2612.25493v1">PDF <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://github.com/PPMYfly/SCP-GS">Source code <span aria-hidden="true">↗</span></a>
+        <a class="button" href="#ballintoy-walkthrough">Watch walkthrough <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <a class="hero-caption" href="#comparisons"><span><strong>Coast</strong><small>SCP-GS · WS-PSNR</small></span><span>27.04 dB <span aria-hidden="true">↓</span></span></a>
+    <a class="hero-caption" href="#comparisons"><span><strong>Ballintoy</strong><small>SCP-GS · WS-PSNR</small></span><span>27.04 dB <span aria-hidden="true">↓</span></span></a>
   </div>
+</section>
+<section id="ballintoy-walkthrough" class="section wrap walkthrough" aria-labelledby="walkthrough-title">
+  <div class="section-heading">
+    <h2 id="walkthrough-title">Ballintoy walkthrough</h2>
+    <p>A recorded walkthrough of the Ballintoy scene rendered with our method, SCP-GS.</p>
+  </div>
+  <video class="walkthrough-video" aria-labelledby="walkthrough-title" controls playsinline preload="metadata" poster="assets/ballintoy-walkthrough.webp" width="1280" height="720">
+    <source src="assets/ballintoy-walkthrough.mp4" type="video/mp4">
+    <a href="assets/ballintoy-walkthrough.mp4">Open the Ballintoy walkthrough video</a>.
+  </video>
 </section>
 <section id="comparisons" class="comparison-section section" aria-labelledby="comparison-title">
   <div class="wrap">
@@ -80,16 +91,16 @@
     </div>
     <div class="scene-grid">
       <article class="viewer" data-scene="coast" aria-labelledby="scene-coast">
-        <h3 class="viewer-title" id="scene-coast">Coast</h3>
+        <h3 class="viewer-title" id="scene-coast">Ballintoy</h3>
         <div class="viewer-toolbar">
           <div class="viewer-side"><span class="viewer-method baseline-name">PCGS</span><span class="viewer-score baseline-score">20.63 <small>dB</small></span></div>
           <div class="viewer-side viewer-ours"><span class="viewer-method">SCP-GS</span><span class="viewer-score">27.04 <small>dB</small></span></div>
         </div>
         <div class="compare-frame">
-          <img src="assets/coast-ours.webp" alt="Coast reconstruction using SCP-GS" width="600" height="300" loading="lazy">
-          <img class="before-image" src="assets/coast-pcgs.webp" alt="Coast reconstruction using PCGS" width="600" height="300" loading="lazy">
+          <img src="assets/coast-ours.webp" alt="Ballintoy reconstruction using SCP-GS" width="600" height="300" loading="lazy">
+          <img class="before-image" src="assets/coast-pcgs.webp" alt="Ballintoy reconstruction using PCGS" width="600" height="300" loading="lazy">
           <div class="divider" aria-hidden="true"><span class="drag-handle"><i></i><i></i></span></div>
-          <input type="range" min="0" max="100" value="50" aria-label="Coast comparison position. Baseline on the left, SCP-GS on the right.">
+          <input type="range" min="0" max="100" value="50" aria-label="Ballintoy comparison position. Baseline on the left, SCP-GS on the right.">
         </div>
         <details class="viewer-details">
           <summary>Enlarged regions</summary>
@@ -97,15 +108,15 @@
               <section class="detail-region red">
                 <h4><span aria-hidden="true"></span>Red region</h4>
                 <div class="detail-pair">
-                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Red region from the coast reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
-                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Red region from the coast reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Red region from the Ballintoy reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Red region from the Ballintoy reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
                 </div>
               </section>
               <section class="detail-region blue">
                 <h4><span aria-hidden="true"></span>Blue region</h4>
                 <div class="detail-pair">
-                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Blue region from the coast reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
-                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Blue region from the coast reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
+                  <figure><div class="crop-window"><img data-crop="before" src="assets/coast-pcgs-detail.webp" alt="Blue region from the Ballintoy reconstruction using PCGS" width="600" height="198" loading="lazy"></div><figcaption class="detail-baseline">PCGS</figcaption></figure>
+                  <figure><div class="crop-window"><img src="assets/coast-ours-detail.webp" alt="Blue region from the Ballintoy reconstruction using SCP-GS" width="600" height="198" loading="lazy"></div><figcaption>SCP-GS</figcaption></figure>
                 </div>
               </section>
           </div>

@@ -5,7 +5,7 @@ const labels = {
   pcgs: 'PCGS', hac: 'HAC++', light: 'LightGaussian', meson: 'MesonGS', gt: 'Ground truth', ours: 'SCP-GS'
 };
 const scenes = {
-  coast: { name: 'Coast', scores: { gt: '∞', hac: '20.62', light: '16.62', meson: '21.44', pcgs: '20.63', ours: '27.04' } },
+  coast: { name: 'Ballintoy', scores: { gt: '∞', hac: '20.62', light: '16.62', meson: '21.44', pcgs: '20.63', ours: '27.04' } },
   bedroom: { name: 'Bedroom', scores: { gt: '∞', hac: '20.30', light: '21.66', meson: '20.08', pcgs: '20.45', ours: '27.25' } },
   laboratory: { name: 'Laboratory', scores: { gt: '∞', hac: '17.40', light: '18.69', meson: '20.59', pcgs: '17.33', ours: '25.87' } },
   garden: { name: 'Rooftop', scores: { gt: '∞', hac: '15.71', light: '22.00', meson: '21.91', pcgs: '14.55', ours: '25.39' } }
@@ -26,7 +26,7 @@ baseline.addEventListener('change', () => {
     for (const crop of viewer.querySelectorAll('[data-crop="before"]')) {
       const region = crop.closest('.detail-region').classList.contains('blue') ? 'Blue' : 'Red';
       crop.src = `${asset}-detail.webp`;
-      crop.alt = `${region} region from the ${name.toLowerCase()} reconstruction using ${labels[method]}`;
+      crop.alt = `${region} region from the ${name} reconstruction using ${labels[method]}`;
     }
     for (const label of viewer.querySelectorAll('.baseline-name, .detail-baseline')) {
       label.textContent = labels[method];
