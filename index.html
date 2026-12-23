@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0b121b">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=compact-video"><script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=two-walkthroughs"><script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -63,7 +63,7 @@
         <a class="button primary" href="https://arxiv.org/html/2612.25493v1">Read paper <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://arxiv.org/pdf/2612.25493v1">PDF <span aria-hidden="true">↗</span></a>
         <a class="button" href="https://github.com/PPMYfly/SCP-GS">Source code <span aria-hidden="true">↗</span></a>
-        <a class="button" href="#ballintoy-walkthrough">Watch walkthrough <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#ballintoy-walkthrough">Watch walkthroughs <span aria-hidden="true">↓</span></a>
       </div>
     </div>
     <a class="hero-caption" href="#comparisons"><span><strong>Ballintoy</strong><small>SCP-GS · WS-PSNR</small></span><span>27.04 dB <span aria-hidden="true">↓</span></span></a>
@@ -71,13 +71,24 @@
 </section>
 <section id="ballintoy-walkthrough" class="section wrap walkthrough" aria-labelledby="walkthrough-title">
   <div class="section-heading">
-    <h2 id="walkthrough-title">Ballintoy walkthrough</h2>
-    <p>A recorded walkthrough of the Ballintoy scene rendered with our method, SCP-GS.</p>
+    <h2 id="walkthrough-title">Scene walkthroughs</h2>
   </div>
-  <video class="walkthrough-video" aria-labelledby="walkthrough-title" controls playsinline preload="metadata" poster="assets/ballintoy-walkthrough.webp" width="1280" height="720">
-    <source src="assets/ballintoy-walkthrough.mp4" type="video/mp4">
-    <a href="assets/ballintoy-walkthrough.mp4">Open the Ballintoy walkthrough video</a>.
-  </video>
+  <div class="walkthrough-grid">
+    <figure>
+      <figcaption id="ballintoy-video-title">Ballintoy · SCP-GS</figcaption>
+      <video class="walkthrough-video" aria-labelledby="ballintoy-video-title" controls playsinline preload="metadata" poster="assets/ballintoy-walkthrough.webp" width="1280" height="720">
+        <source src="assets/ballintoy-walkthrough.mp4" type="video/mp4">
+        <a href="assets/ballintoy-walkthrough.mp4">Open the Ballintoy walkthrough video</a>.
+      </video>
+    </figure>
+    <figure>
+      <figcaption id="bedroom-video-title">Bedroom</figcaption>
+      <video class="walkthrough-video" aria-labelledby="bedroom-video-title" controls playsinline preload="metadata" poster="assets/bedroom-walkthrough.webp" width="1293" height="528">
+        <source src="assets/bedroom-walkthrough.mp4" type="video/mp4">
+        <a href="assets/bedroom-walkthrough.mp4">Open the Bedroom walkthrough video</a>.
+      </video>
+    </figure>
+  </div>
 </section>
 <section id="comparisons" class="comparison-section section" aria-labelledby="comparison-title">
   <div class="wrap">
