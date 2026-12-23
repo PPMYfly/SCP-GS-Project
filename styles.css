@@ -89,6 +89,11 @@ h1 span { color: #b7eddb; }
 .affiliation-list dd { margin: 2px 0 0; overflow-wrap: anywhere; }
 .paper-meta { margin-top: 2px; color: var(--dark-muted); font-size: 12px; }
 .paper-meta a { text-decoration: underline; text-underline-offset: 2px; }
+.author-institution { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 14px; color: #f5fafc; font-size: 13px; line-height: 1.35; }
+.author-institution img { width: 46px; height: auto; flex: 0 0 46px; }
+.author-institution strong { display: block; font-weight: 650; }
+.author-institution small { display: block; margin-top: 2px; color: var(--dark-muted); font-size: 11px; }
+.author-institution:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 27px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 7px 15px; border: 1px solid #738692; border-radius: 7px; white-space: nowrap; font-size: 13px; font-weight: 550; }
 .button:hover { background: #2c414d; }
